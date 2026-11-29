@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://d163ufgn3smuf"]
+
+[ext_resource type="Script" uid="uid://c82xwkeqwbegi" path="res://source/objects/dialogue_sign.gd" id="1_65ktn"]
+[ext_resource type="Script" uid="uid://cxuhdks4yj5xp" path="res://source/components/connectables/selectable.gd" id="1_eoarc"]
+[ext_resource type="Shader" uid="uid://vfxwljyui8mn" path="res://source/utils/outlines.gdshader" id="1_ywtro"]
+[ext_resource type="Texture2D" uid="uid://ciyrogaihodjq" path="res://assets/ruins/ruins_tile_set.png" id="2_katap"]
+
+[sub_resource type="Animation" id="Animation_ywtro"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BaseSprite2D:material:shader_parameter/thickness")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_65ktn"]
+resource_name = "hovering"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BaseSprite2D:material:shader_parameter/thickness")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0000000475]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h2j7r"]
+_data = {
+&"RESET": SubResource("Animation_ywtro"),
+&"hovering": SubResource("Animation_65ktn")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ywtro"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_65ktn"]
+animation = &"hovering"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h2j7r"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v40bu"]
+advance_mode = 2
+advance_condition = &"detection"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6wmbm"]
+advance_mode = 2
+advance_condition = &"lost_detection"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ywtro"]
+states/RESET/node = SubResource("AnimationNodeAnimation_ywtro")
+states/RESET/position = Vector2(337, 103)
+states/hovering/node = SubResource("AnimationNodeAnimation_65ktn")
+states/hovering/position = Vector2(345, 12)
+transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_h2j7r"), "RESET", "hovering", SubResource("AnimationNodeStateMachineTransition_v40bu"), "hovering", "RESET", SubResource("AnimationNodeStateMachineTransition_6wmbm")]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_katap"]
+resource_local_to_scene = true
+shader = ExtResource("1_ywtro")
+shader_parameter/thickness = 0.0
+shader_parameter/ring_count = 16
+shader_parameter/ring_offset = 0.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = false
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoarc"]
+atlas = ExtResource("2_katap")
+region = Rect2(33, 47, 30, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywtro"]
+atlas = ExtResource("2_katap")
+region = Rect2(34, 64, 28, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hyts"]
+size = Vector2(28, 46)
+
+[node name="DialogueSign" type="Node2D" unique_id=1294027565]
+script = ExtResource("1_65ktn")
+metadata/_custom_type_script = "uid://c82xwkeqwbegi"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=265310994]
+libraries/ = SubResource("AnimationLibrary_h2j7r")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1605413770]
+tree_root = SubResource("AnimationNodeStateMachine_ywtro")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/detection = false
+parameters/conditions/lost_detection = false
+
+[node name="BaseSprite2D" type="Sprite2D" parent="." unique_id=1734877898]
+material = SubResource("ShaderMaterial_katap")
+texture = SubResource("AtlasTexture_eoarc")
+
+[node name="TextSprite2D" type="Sprite2D" parent="." unique_id=660288923]
+texture = SubResource("AtlasTexture_ywtro")
+
+[node name="Selectable" type="Area2D" parent="." unique_id=1082435999 node_paths=PackedStringArray("_connected_animation_tree")]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("1_eoarc")
+_connected_animation_tree = NodePath("../AnimationTree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Selectable" unique_id=1938614542]
+shape = SubResource("RectangleShape2D_8hyts")
+
+[connection signal="detection_lost" from="Selectable" to="." method="_on_detection_lost"]
+[connection signal="selected" from="Selectable" to="." method="show_dialogue"]

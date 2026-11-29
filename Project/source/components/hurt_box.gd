@@ -63,8 +63,3 @@ func _on_area_entered(area:Area2D) -> void:
 	if area is HitBox:
 		var hit_box:HitBox = area
 		hit.emit(hit_box)
-
-
-## Should be called whenever this [HurtBox] has killed something.
-func register_kill() -> void:
-	killed.emit()

@@ -15,5 +15,5 @@ extends Line2D
 func do_flow(delta:float) -> void:
 	var flowable_volume := minf(minf(input_container.get_free_volume(), flow_rate * delta), 
 		output_container.get_free_volume())
-	input_container.take_sand(flowable_volume)
-	output_container.add_sand(flowable_volume)
+	input_container.drain_volume(flowable_volume)
+	output_container.add_volume(flowable_volume)

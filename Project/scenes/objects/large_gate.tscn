@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bedd3vooerrh"]
 
-[ext_resource type="Texture2D" uid="uid://bnf2qiyhgocdt" path="res://assets/textures/ruins/placeholder_2/placeholder_ruins_2_tile_set.png" id="1_hh2nw"]
+[ext_resource type="Texture2D" uid="uid://bnf2qiyhgocdt" path="res://assets/placeholder/placeholder_ruins_2_tile_set.png" id="1_hh2nw"]
 [ext_resource type="Script" uid="uid://cgunqo84vi3k" path="res://source/components/connectables/activatable.gd" id="1_tdtn6"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cm4jw"]

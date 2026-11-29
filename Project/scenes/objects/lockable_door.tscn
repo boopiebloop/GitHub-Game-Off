@@ -1,0 +1,340 @@
+[gd_scene format=3 uid="uid://cg8ou8dlvu4uq"]
+
+[ext_resource type="Script" uid="uid://c15fletrtpbrt" path="res://source/objects/teleporter/teleporter.gd" id="1_rpvfh"]
+[ext_resource type="Shader" uid="uid://vfxwljyui8mn" path="res://source/utils/outlines.gdshader" id="2_57a0u"]
+[ext_resource type="Texture2D" uid="uid://ciyrogaihodjq" path="res://assets/ruins/ruins_tile_set.png" id="3_sa306"]
+[ext_resource type="Script" uid="uid://cxuhdks4yj5xp" path="res://source/components/connectables/selectable.gd" id="4_sw782"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vedx6"]
+animation = &"closed"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ymeik"]
+animation = &"hovering_open"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qifey"]
+animation = &"open"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iar7v"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w0irj"]
+advance_mode = 2
+advance_condition = &"unlocked"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vedx6"]
+advance_mode = 2
+advance_condition = &"detection"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hfw7n"]
+advance_mode = 2
+advance_condition = &"detection_lost"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ymeik"]
+advance_mode = 2
+advance_condition = &"locked"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qifey"]
+advance_mode = 2
+advance_condition = &"locked"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8hyts"]
+states/Start/position = Vector2(161, 100)
+states/closed/node = SubResource("AnimationNodeAnimation_vedx6")
+states/closed/position = Vector2(355, 100)
+states/hovering_open/node = SubResource("AnimationNodeAnimation_ymeik")
+states/hovering_open/position = Vector2(559, 10)
+states/open/node = SubResource("AnimationNodeAnimation_qifey")
+states/open/position = Vector2(355, 10)
+transitions = ["Start", "closed", SubResource("AnimationNodeStateMachineTransition_iar7v"), "closed", "open", SubResource("AnimationNodeStateMachineTransition_w0irj"), "open", "hovering_open", SubResource("AnimationNodeStateMachineTransition_vedx6"), "hovering_open", "open", SubResource("AnimationNodeStateMachineTransition_hfw7n"), "open", "closed", SubResource("AnimationNodeStateMachineTransition_ymeik"), "hovering_open", "closed", SubResource("AnimationNodeStateMachineTransition_qifey")]
+graph_offset = Vector2(-6, -51)
+
+[sub_resource type="Animation" id="Animation_uvdjg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"open"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/thickness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Selectable:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Selectable:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_aji8h"]
+resource_name = "closed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"closed"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/thickness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Selectable:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Selectable:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_w0irj"]
+resource_name = "hovering_open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"open"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/thickness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0000000475]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Selectable:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Selectable:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_vedx6"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"open"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/thickness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Selectable:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Selectable:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_la1wf"]
+_data = {
+&"RESET": SubResource("Animation_uvdjg"),
+&"closed": SubResource("Animation_aji8h"),
+&"hovering_open": SubResource("Animation_w0irj"),
+&"open": SubResource("Animation_vedx6")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8hyts"]
+shader = ExtResource("2_57a0u")
+shader_parameter/thickness = 0.0
+shader_parameter/ring_count = 39
+shader_parameter/ring_offset = 0.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = true
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vedx6"]
+atlas = ExtResource("3_sa306")
+region = Rect2(64, 8, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfw7n"]
+atlas = ExtResource("3_sa306")
+region = Rect2(64, 56, 32, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8hyts"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vedx6")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfw7n")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hyts"]
+size = Vector2(18, 27)
+
+[node name="LockableDoor" type="Node2D" unique_id=775484298 node_paths=PackedStringArray("_connected_animation_tree")]
+script = ExtResource("1_rpvfh")
+_connected_animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1854756483]
+tree_root = SubResource("AnimationNodeStateMachine_8hyts")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/detection = false
+parameters/conditions/detection_lost = false
+parameters/conditions/locked = false
+parameters/conditions/unlocked = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2008095869]
+libraries/ = SubResource("AnimationLibrary_la1wf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=992975255]
+material = SubResource("ShaderMaterial_8hyts")
+sprite_frames = SubResource("SpriteFrames_8hyts")
+animation = &"open"
+autoplay = "open"
+offset = Vector2(0, -20)
+
+[node name="Selectable" type="Area2D" parent="." unique_id=2117685073 node_paths=PackedStringArray("_connected_animation_tree")]
+collision_layer = 8
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("4_sw782")
+_connected_animation_tree = NodePath("../AnimationTree")
+metadata/_custom_type_script = "uid://cxuhdks4yj5xp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Selectable" unique_id=2017956524]
+position = Vector2(0, -14.5)
+shape = SubResource("RectangleShape2D_8hyts")
+
+[connection signal="selected_by_body" from="Selectable" to="." method="teleport"]

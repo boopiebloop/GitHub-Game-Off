@@ -54,6 +54,21 @@ var _hurt_box_parent_immunity_physics_frames_left:Dictionary[Node, int] = {}
 # ----------------------------------------------------------------------------------------------- #
 
 
+func apply_damage(damage:int) -> void:
+	_health = maxi(0, _health - damage)
+	damaged.emit()
+	if _health == 0:
+		# Waits a process frame to allow the damage to be processed (i.e. by switching to a hurt state)
+		# first.
+		await get_tree().process_frame 
+		_hit_box.hit.disconnect(_on_hit)
+		died.emit()
+
+
+func get_health() -> int:
+	return _health
+
+
 # Setup
 func _ready() -> void:
 	if _hit_box: # Prevents null access errors.
@@ -62,15 +77,7 @@ func _ready() -> void:
 
 func _process_hurt_box(hurt_box:HurtBox) -> void:
 	set_hurt_box_immunity(hurt_box.get_parent(), _immunity_frames_on_damage)
-	_health = maxi(0, _health - hurt_box.damage)
-	damaged.emit()
-	if _health == 0:
-		# Waits a process frame to allow the damage to be processed (i.e. by switching to a hurt state)
-		# first.
-		await get_tree().process_frame 
-		_hit_box.hit.disconnect(_on_hit)
-		died.emit()
-		hurt_box.register_kill() # So the [HurtBox] knows it got a kill.
+	apply_damage(hurt_box.damage)
 
 
 ## Ignores any child [HurtBox]s of [param hurt_box_parent] for a total of [param immunity_physics_frames] 

@@ -1,0 +1,22 @@
+Room made up of sand containers:
+	- Has total volume
+	- Filled volume
+	- Can have inlets that add sand
+	- Has byte array representing the volume (-1 for out of bounds, 0 for empty, 1 for sand)
+	- Each inlet will have incoming sand pixels simulated.
+	- Whenever sand settles at the bottom, it's marked as settled and is locked.
+	- Settled sand has to be unlocked by another pixel before it will be simulated again.
+
+Sand inlet:
+	- Add sand to a container
+	- Optionally can be linked to a sand outlet and transfer volume between two rooms
+	- Can be optionally blocked
+
+Sand Simulator:
+	- Takes in polygon data and bakes it into a texture mask detailing the container:
+			- Out of bounds = BLACK
+			- In bounds = Transparent
+
+Sand Pixel Simulation Shader:
+	- Takes in container texture mask as input/UV
+	- Takes in last container state as input.

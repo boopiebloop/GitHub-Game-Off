@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://d0t4gaabpklmh"]
+
+[ext_resource type="Script" uid="uid://civh6gxkvyqqk" path="res://source/sand_simulation/sand_pixel_simulator.gd" id="1_g0g0i"]
+[ext_resource type="Shader" uid="uid://cfxjfuos3cjhi" path="res://source/shaders/sand_simulation_shader.gdshader" id="2_3xx45"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_veii0"]
+shader = ExtResource("2_3xx45")
+shader_parameter/sand_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_veii0"]
+viewport_path = NodePath("SubViewportContainer/ContainerMaskSubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3xx45"]
+resource_local_to_scene = true
+shader = ExtResource("2_3xx45")
+shader_parameter/sand_color = Color(0, 0, 0, 1)
+shader_parameter/container_mask = SubResource("ViewportTexture_veii0")
+
+[node name="SandPixelSimulator" type="Sprite2D" unique_id=2015883358]
+script = ExtResource("1_g0g0i")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=729417024]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ContainerMaskSubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1576664410]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(128, 288)
+render_target_update_mode = 0
+
+[node name="BackgroundColorRect" type="ColorRect" parent="SubViewportContainer/ContainerMaskSubViewport" unique_id=1451489691]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ContainerPolygon2D" type="Polygon2D" parent="SubViewportContainer/ContainerMaskSubViewport" unique_id=1585891652]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_veii0")
+position = Vector2(-192, 240)
+polygon = PackedVector2Array(192, -160, 256, -160, 256, -240, 272, -240, 272, -160, 320, -160, 320, -80, 271, -80, 271, -72, 320, -72, 320, 48, 192, 48, 192, 16, 200, 16, 200, 8, 240, 8, 240, 0, 192, 0)
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=1369965455]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SimulationSubViewport" type="SubViewport" parent="SubViewportContainer2" unique_id=1111875724]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(128, 288)
+render_target_update_mode = 4
+
+[node name="SimulationColorRect" type="ColorRect" parent="SubViewportContainer2/SimulationSubViewport" unique_id=416466484]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_3xx45")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

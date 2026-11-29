@@ -2,15 +2,18 @@
 
 [ext_resource type="Script" uid="uid://byjewfk1rhibg" path="res://source/ruins/ruins.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://bevrwb1mas3lg" path="res://scenes/objects/player.tscn" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://b6e42a1vjsumf" path="res://scenes/ruin_areas/combination_lock_test_ruins_area.tscn" id="2_o6xl0"]
-[ext_resource type="Script" uid="uid://cbhkk7tlb3jor" path="res://source/components/teleporter/teleporter_linker.gd" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://h6pvrlaaa6ln" path="res://scenes/ruins/test/sand_simulation_test_ruins_area.tscn" id="2_o6xl0"]
+[ext_resource type="Script" uid="uid://cbhkk7tlb3jor" path="res://source/objects/teleporter/teleporter_linker.gd" id="3_tipki"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_tefeu"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_o6xl0"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_tipki"]
 
-[sub_resource type="Resource" id="Resource_tipki"]
+[sub_resource type="Resource" id="Resource_o6xl0"]
 resource_local_to_scene = true
 script = ExtResource("3_tipki")
+_teleporter_path_links = Dictionary[NodePath, NodePath]({
+NodePath("/root/@EditorNode@19513/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@CanvasItemEditor@10138/@VSplitContainer@9897/@HSplitContainer@9899/@HSplitContainer@9901/@Control@9902/@SubViewportContainer@9903/@SubViewport@9904/Ruins/SandSimulationRuinsArea/LockableDoor"): NodePath("")
+})
 
 [sub_resource type="Resource" id="Resource_85g3d"]
 script = ExtResource("6_tipki")
@@ -19,16 +22,16 @@ script = ExtResource("6_tipki")
 script = ExtResource("1_0wfyh")
 metadata/_custom_type_script = "uid://byjewfk1rhibg"
 
-[node name="CombinationLockTestRuinsArea" parent="." unique_id=2042910573 instance=ExtResource("2_o6xl0")]
-_teleporter_linker = SubResource("Resource_tipki")
+[node name="SandSimulationRuinsArea" parent="." unique_id=920780954 instance=ExtResource("2_o6xl0")]
+_teleporter_linker = SubResource("Resource_o6xl0")
 
 [node name="Player" parent="." unique_id=77363943 instance=ExtResource("1_o5qli")]
-position = Vector2(-26.000004, -1)
+position = Vector2(300, -95)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=725818770]
 physics_interpolation_mode = 1
 top_level = true
-position = Vector2(-26.000004, -65)
+position = Vector2(300, -127)
 zoom = Vector2(6.725, 6.725)
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=1805945834]
@@ -39,12 +42,12 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1618918030 node_paths=PackedStringArray("follow_target")]
 top_level = true
-position = Vector2(-26.000004, -65)
+position = Vector2(300, -127)
 script = ExtResource("5_o6xl0")
 follow_mode = 2
 follow_target = NodePath("../Player")
 zoom = Vector2(6.725, 6.725)
 tween_resource = SubResource("Resource_85g3d")
-follow_offset = Vector2(0, -64)
+follow_offset = Vector2(0, -32)
 follow_damping = true
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
