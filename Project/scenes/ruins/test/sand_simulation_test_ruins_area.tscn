@@ -5,9 +5,10 @@
 [ext_resource type="TileSet" uid="uid://cnk027tvtj4vp" path="res://assets/ruins/ruins_tile_set.tres" id="3_das6p"]
 [ext_resource type="PackedScene" uid="uid://cg8ou8dlvu4uq" path="res://scenes/objects/lockable_door.tscn" id="4_xuc1m"]
 [ext_resource type="PackedScene" uid="uid://cfbacyuh2vl6e" path="res://scenes/objects/5_pin_combination_lock.tscn" id="5_e3xtm"]
-[ext_resource type="Script" uid="uid://ccsanggfngq63" path="res://source/sand_simulation/sand_container.gd" id="6_das6p"]
-[ext_resource type="Shader" uid="uid://dt4o87c7gsvth" path="res://source/shaders/container_filling_shader.gdshader" id="6_xuc1m"]
+[ext_resource type="PackedScene" uid="uid://1apxfdm8vwgp" path="res://scenes/components/sand_container.tscn" id="6_6q12p"]
+[ext_resource type="Shader" uid="uid://dt4o87c7gsvth" path="res://source/shaders/container_filling_shader.gdshader" id="7_ea2e4"]
 [ext_resource type="PackedScene" uid="uid://d163ufgn3smuf" path="res://scenes/objects/dialogue_sign.tscn" id="8_1bope"]
+[ext_resource type="Script" uid="uid://yyg11x21qt3r" path="res://source/sand_simulation/sand_container_link.gd" id="8_ea2e4"]
 [ext_resource type="Resource" uid="uid://buda0dfwrqopx" path="res://data/dialogic_timelines/test_timeline.dtl" id="9_6q12p"]
 
 [sub_resource type="Resource" id="Resource_khqkp"]
@@ -38,12 +39,16 @@ load_path = "res://.godot/imported/ruins_tile_set.png-a5079f51c4cb4dd1f43b94cef0
 atlas = SubResource("CompressedTexture2D_xuc1m")
 region = Rect2(48, 9, 7, 7)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_das6p"]
-shader = ExtResource("6_xuc1m")
-shader_parameter/min_y = -112.0
-shader_parameter/max_y = 160.0
-shader_parameter/fill_percentage = 0.0
-shader_parameter/fill_color = Color(0.9254902, 0.78431374, 0.5176471, 0.79607844)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ocd0i"]
+shader = ExtResource("7_ea2e4")
+shader_parameter/filled_y_level = -176.02606
+shader_parameter/fill_color = Color(0.9607843, 0.87058824, 0.7019608, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ea2e4"]
+resource_local_to_scene = true
+shader = ExtResource("7_ea2e4")
+shader_parameter/filled_y_level = -112.0
+shader_parameter/fill_color = Color(0.9607843, 0.87058824, 0.7019608, 1)
 
 [node name="SandSimulationRuinsArea" type="Node2D" unique_id=920780954]
 script = ExtResource("1_u1q3m")
@@ -70,21 +75,26 @@ _combination_variant_textures = Array[Texture2D]([SubResource("AtlasTexture_das6
 _solution = Array[int]([0, 1, 2])
 _inputs = Array[int]([-1, -1, -1])
 
-[node name="SandContainer" type="Polygon2D" parent="." unique_id=1654762431]
-material = SubResource("ShaderMaterial_das6p")
-color = Color(1, 1, 1, 0.1)
-polygon = PackedVector2Array(192, -160, 256, -160, 256, -240, 272, -240, 272, -160, 320, -160, 320, -80, 271, -80, 271, -72, 320, -72, 320, 48, 192, 48, 192, 16, 200, 16, 200, 8, 240, 8, 240, 0, 192, 0, 192, -32, 168, -32, 168, -112, 192, -111.90677)
-script = ExtResource("6_das6p")
-_total_volume = 28982.88
-metadata/_custom_type_script = "uid://ccsanggfngq63"
+[node name="SandContainer" parent="." unique_id=427478149 instance=ExtResource("6_6q12p")]
+material = SubResource("ShaderMaterial_ocd0i")
+polygon = PackedVector2Array(256, -239, 272, -239, 272, -160, 320, -160, 320, -80, 272, -80, 272, -72, 320, -72, 320, 48, 192, 48, 192, 16, 200, 16, 200, 8, 240, 8, 240, 0, 192, 0, 192, -32, 168, -32, 168, -112, 192, -112, 192, -160, 256, -160)
+_total_volume = 28976.0
+_filled_volume = 27968.417792619985
+filled_y_level = -176.02606
+_filled_percentage = 0.9652270083041132
 
-[node name="SandContainer2" type="Polygon2D" parent="." unique_id=1710098484]
-material = SubResource("ShaderMaterial_das6p")
-color = Color(1, 1, 1, 0.1)
-polygon = PackedVector2Array(168, -32, 144, -32, 144, 160, 48, 160, 48, 0, -80, 0, -80, -112, 168, -112)
-script = ExtResource("6_das6p")
+[node name="SandContainer2" parent="." unique_id=797550627 instance=ExtResource("6_6q12p")]
+material = SubResource("ShaderMaterial_ea2e4")
+polygon = PackedVector2Array(-80, -112, 168, -112, 168, -32, 144, -32, 144, 160, 48, 160, 48, 0, -80, 0)
 _total_volume = 42368.0
-metadata/_custom_type_script = "uid://ccsanggfngq63"
+_filled_volume = 42368.0
+filled_y_level = -112.0
+_filled_percentage = 1.0
+
+[node name="SandContainerLinker" type="Node" parent="." unique_id=2027474774 node_paths=PackedStringArray("_container_1")]
+script = ExtResource("8_ea2e4")
+_container_1 = NodePath("../SandContainer")
+metadata/_custom_type_script = "uid://yyg11x21qt3r"
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=264744087]
 

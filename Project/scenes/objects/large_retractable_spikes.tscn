@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cko46ql3j2nnx"]
+
+[ext_resource type="Script" uid="uid://cgc1v6f7102du" path="res://source/components/hurt_box.gd" id="1_tkv1w"]
+[ext_resource type="Script" uid="uid://cgunqo84vi3k" path="res://source/components/connectables/activatable.gd" id="1_y7a2x"]
+[ext_resource type="Texture2D" uid="uid://ciyrogaihodjq" path="res://assets/ruins/ruins_tile_set.png" id="2_y7a2x"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tkv1w"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y7a2x"]
+animation = &"activated"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pnicd"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iqieh"]
+advance_mode = 2
+advance_condition = &"activated"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6puyj"]
+advance_mode = 2
+advance_condition = &"deactivated"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8hyts"]
+states/RESET/node = SubResource("AnimationNodeAnimation_tkv1w")
+states/RESET/position = Vector2(402, 63)
+states/activated/node = SubResource("AnimationNodeAnimation_y7a2x")
+states/activated/position = Vector2(402, 162)
+transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_pnicd"), "RESET", "activated", SubResource("AnimationNodeStateMachineTransition_iqieh"), "activated", "RESET", SubResource("AnimationNodeStateMachineTransition_6puyj")]
+
+[sub_resource type="Animation" id="Animation_pnicd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(49, 118, 14, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_iqieh"]
+resource_name = "activated"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(33, 118, 14, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6puyj"]
+_data = {
+&"RESET": SubResource("Animation_pnicd"),
+&"activated": SubResource("Animation_iqieh")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hyts"]
+atlas = ExtResource("2_y7a2x")
+region = Rect2(49, 118, 14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hyts"]
+size = Vector2(14, 10)
+
+[node name="LargeRetractableSpikes" type="Node2D" unique_id=1524338633 node_paths=PackedStringArray("_connected_animation_tree")]
+script = ExtResource("1_y7a2x")
+_connected_animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2025664374]
+root_node = NodePath("../HurtBox")
+tree_root = SubResource("AnimationNodeStateMachine_8hyts")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/activated = false
+parameters/conditions/deactivated = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=456976879]
+root_node = NodePath("../HurtBox")
+libraries/ = SubResource("AnimationLibrary_6puyj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=458321931]
+texture = SubResource("AtlasTexture_8hyts")
+offset = Vector2(0, -5)
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=234790025]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_tkv1w")
+metadata/_custom_type_script = "uid://cgc1v6f7102du"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=2000646842]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_8hyts")
+disabled = true

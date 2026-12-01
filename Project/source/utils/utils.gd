@@ -13,30 +13,24 @@ static func get_children_recursively(parent:Node) -> Array[Node]:
 		children.append_array(get_children_recursively(child))
 	return children
 
-static func get_points_rect(points:Array[Vector2]) -> Rect2:
-	var max_point := -Vector2.INF
-	var min_point := Vector2.INF
-	for point in points:
-		if point.x > max_point.x:
-			max_point.x = point.x
-		if point.y > max_point.y:
-			max_point.y = point.y
-		if point.x < min_point.x:
-			min_point.x = point.x
-		if point.y < min_point.y:
-			min_point.y = point.y
-	return Rect2(min_point, max_point - min_point)
+static func normalise_polygon(polygon:PackedVector2Array, polygon_rect:Rect2) -> PackedVector2Array:
+	var normalised_polygon := polygon.duplicate()
+	for i in range(polygon.size()):
+		normalised_polygon[i] = normalised_polygon[i] - polygon_rect.position
+	return normalised_polygon
 
-static func get_polygon_area(points:Array[Vector2]) -> float:
-	var twice_area := 0.0
-	for i in range(points.size()):
-		twice_area += points[i].cross(points[(i + 1) % points.size()])
-	return abs(twice_area) * 0.5
-
-static func get_rect_polygon(rect:Rect2) -> PackedVector2Array:
-	return PackedVector2Array([
-		rect.position, 
-		rect.position + (rect.size * Vector2(1, 0)),
-		rect.end,
-		rect.end - (rect.size * Vector2(1, 0))
-	])
+static func get_float_bounds(array:Array[float], value:float) -> PackedFloat64Array:
+	var closest_value_below:float
+	var closest_value_below_offset:float = -INF
+	var closest_value_above:float
+	var closest_value_above_offset:float = INF
+	for i in range(array.size()):
+		var checking_value:float = array[i]
+		var checking_value_offset:float = checking_value - value
+		if checking_value_offset < 0 and checking_value_offset > closest_value_below_offset:
+			closest_value_below = checking_value
+			closest_value_below_offset = checking_value_offset
+		elif checking_value_offset > 0 and checking_value_offset < closest_value_above_offset:
+			closest_value_above = checking_value
+			closest_value_above_offset = checking_value_offset
+	return PackedFloat64Array([closest_value_below, closest_value_above])

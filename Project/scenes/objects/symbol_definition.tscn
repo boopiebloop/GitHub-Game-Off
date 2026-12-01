@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://clfp3ny2uvshh"]
+
+[ext_resource type="Texture2D" uid="uid://ciyrogaihodjq" path="res://assets/ruins/ruins_tile_set.png" id="2_6kbmk"]
+[ext_resource type="Script" uid="uid://bkdggecotdj5f" path="res://source/objects/symbol_definition.gd" id="2_ph427"]
+[ext_resource type="Script" uid="uid://cxuhdks4yj5xp" path="res://source/components/connectables/selectable.gd" id="3_h6chx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hyts"]
+atlas = ExtResource("2_6kbmk")
+region = Rect2(48, 0, 8, 8)
+
+[node name="SymbolDefinition" type="Sprite2D" unique_id=1869387699]
+texture = SubResource("AtlasTexture_8hyts")
+script = ExtResource("2_ph427")
+
+[node name="Selectable" type="Area2D" parent="." unique_id=1618141619]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("3_h6chx")
+metadata/_custom_type_script = "uid://cxuhdks4yj5xp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Selectable" unique_id=292351487]
+
+[connection signal="mouse_entered" from="Selectable" to="." method="_on_started_hovering"]
+[connection signal="mouse_exited" from="Selectable" to="." method="_on_stopped_hovering"]

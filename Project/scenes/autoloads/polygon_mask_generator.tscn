@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://crc3ku0exc7om"]
+
+[ext_resource type="Script" uid="uid://bcim832a7sf10" path="res://source/utils/polygon_mask_generator.gd" id="1_drokk"]
+[ext_resource type="Shader" uid="uid://cfxjfuos3cjhi" path="res://source/shaders/sand_simulation_shader.gdshader" id="2_hhh8t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rjcqv"]
+shader = ExtResource("2_hhh8t")
+shader_parameter/sand_color = Color(0, 0, 0, 1)
+
+[node name="SandContainerMaskGenerator" type="Node" unique_id=1165268587]
+script = ExtResource("1_drokk")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=798089771]
+unique_name_in_owner = true
+render_target_update_mode = 0
+
+[node name="BackgroundColorRect" type="ColorRect" parent="SubViewport" unique_id=1457197783]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ContainerPolygon2D" type="Polygon2D" parent="SubViewport" unique_id=86392908]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_rjcqv")
+position = Vector2(-192, 240)
+polygon = PackedVector2Array(192, -160, 256, -160, 256, -240, 272, -240, 272, -160, 320, -160, 320, -80, 271, -80, 271, -72, 320, -72, 320, 48, 192, 48, 192, 16, 200, 16, 200, 8, 240, 8, 240, 0, 192, 0)
