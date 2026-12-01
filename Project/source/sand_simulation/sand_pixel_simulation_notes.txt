@@ -6,6 +6,7 @@ Room made up of sand containers:
 	- Each inlet will have incoming sand pixels simulated.
 	- Whenever sand settles at the bottom, it's marked as settled and is locked.
 	- Settled sand has to be unlocked by another pixel before it will be simulated again.
+	- Has to keep track of volume when increasing level.
 
 Sand inlet:
 	- Add sand to a container
@@ -20,3 +21,9 @@ Sand Simulator:
 Sand Pixel Simulation Shader:
 	- Takes in container texture mask as input/UV
 	- Takes in last container state as input.
+
+
+Sand Contaienr link:
+	- Only for containers with a single shared edge
+	- Whenever the volume level in one of them reaches the shared edge, it will distribute the volume
+	  evenly between both containers.

@@ -9,7 +9,11 @@ extends Polygon2D
 
 
 signal polygon_changed
-signal filled_volume_changed(delta_volume:float)
+signal filled_volume_changed
+signal excess_volume_added(volume:float)
+
+
+const Y_VOLUME_MAP_INTERVAL:float = 1
 
 
 # References:
@@ -46,26 +50,45 @@ signal filled_volume_changed(delta_volume:float)
 var _total_volume:float:
 	set(value):
 		_total_volume = value
-		var corresonding_fill_percentage := _filled_volume / _total_volume
-		if not _filled_percentage == corresonding_fill_percentage:
-			_filled_percentage = corresonding_fill_percentage
+		if _filled_volume > _total_volume:
+			_filled_volume = _filled_volume
+
 @export var _filled_volume:float = 0:
 	set(value):
 		_filled_volume = clampf(value, 0, _total_volume)
-		var corresponding_percentage := _filled_volume / _total_volume
-		if not _filled_percentage == corresponding_percentage:
-			_filled_percentage = _filled_volume / _total_volume
-@export var _filled_percentage:float = 0:
+		var corresponding_y_level := _polygon_data.get_y_bounding_area(_filled_volume)
+		if not filled_y_level == corresponding_y_level:
+			filled_y_level = corresponding_y_level
+		var corresponding_filled_percentage:float = _filled_volume / _total_volume
+		if not _filled_percentage == corresponding_filled_percentage:
+			_filled_percentage = corresponding_filled_percentage
+		if not _filled_volume == _polygon_data.get_area_up_to_y(filled_y_level):
+			filled_y_level = _polygon_data.get_y_bounding_area(_filled_volume)
+		filled_volume_changed.emit()
+		if value > _total_volume:
+			excess_volume_added.emit(value - _total_volume)
+@export var filled_y_level:float:
+	set(value):
+		filled_y_level = clampf(value, _polygon_data.get_top_y(), _polygon_data.get_bottom_y())
+		if not filled_y_level == _polygon_data.get_y_bounding_area(_filled_volume):
+			_filled_volume = _polygon_data.get_area_up_to_y(filled_y_level)
+		if _sand_collision_shape:
+			_sand_shape.size.y = _polygon_data.get_bottom_y() - filled_y_level
+			_sand_collision_shape.global_position.y = get_global_filled_y_level() + _sand_shape.size.y * 0.5
+		if _shader_material:
+			_shader_material.set_shader_parameter("filled_y_level", filled_y_level)
+func get_filled_y_level() -> float:
+	return filled_y_level
+func get_global_filled_y_level() -> float:
+	return to_global(Vector2.ONE * filled_y_level).y
+@export var _filled_percentage:float:
 	set(value):
 		_filled_percentage = clampf(value, 0, 1)
 		var corresponding_volume := _total_volume * _filled_percentage
 		if not _filled_volume == corresponding_volume:
 			_filled_volume = corresponding_volume
-		if _shader_material:
-			_shader_material.set_shader_parameter("fill_percentage", _filled_percentage)
-		if _sand_collision_shape:
-			_sand_collision_shape.global_position.y = to_global(_rect.end).y - (_rect.size.y * 0.5) * _filled_percentage 
-			_sand_shape.size.y = _rect.size.y * _filled_percentage
+func is_full() -> bool:
+	return _filled_percentage == 1
 @export var _sand_fill_color:Color = Color.WHEAT:
 	set(value):
 		_sand_fill_color = value
@@ -73,53 +96,30 @@ var _total_volume:float:
 			_shader_material.set_shader_parameter("fill_color", _sand_fill_color)
 
 # Members
-var global_polygon:PackedVector2Array
-var _previous_polygon_hash:int
-var _rect:Rect2:
+@onready var _polygon_data:PolygonData:
 	set(value):
-		_rect = value
-		if _shader_material:
-			_shader_material.set_shader_parameter("min_y", _rect.position.y)
-			_shader_material.set_shader_parameter("max_y", _rect.end.y)
-		if _sand_collision_shape:
-			_sand_collision_shape.global_position.x = to_global(_rect.position).x + _rect.size.x * 0.5
-			_sand_shape.size.x = _rect.size.x
-			_filled_percentage = _filled_percentage
-func get_rect() -> Rect2:
-	return _rect
-
+		_polygon_data = value
+		if _polygon_data:
+			_total_volume = _polygon_data.get_area()
+			_sand_shape.size.x = _polygon_data.get_rect().size.x
+			_sand_collision_shape.global_position.x = _polygon_data.get_global_rect().position.x + _sand_shape.size.x  * 0.5
+		if not _polygon_data == value:
+			polygon_changed.emit()
+	get:
+		if not _polygon_data:
+			_polygon_data = PolygonData.new(polygon, self)
+		return _polygon_data
+func get_polygon_data() -> PolygonData:
+	return _polygon_data
 
 func _ready() -> void:
-	_update_polygon_rect()
 	_filled_percentage = _filled_percentage
-	polygon_changed.connect(_on_polygon_changed)
 	if not Engine.is_editor_hint():
 		color = Color.TRANSPARENT
 
-func _update_polygon_rect() -> void:
-	var new_max_point := -Vector2.INF
-	var new_min_point := Vector2.INF
-	for point in polygon:
-		if point.x > new_max_point.x:
-			new_max_point.x = point.x
-		if point.y > new_max_point.y:
-			new_max_point.y = point.y
-		if point.x < new_min_point.x:
-			new_min_point.x = point.x
-		if point.y < new_min_point.y:
-			new_min_point.y = point.y
-	_rect = Rect2(new_min_point, new_max_point - new_min_point)
-
-func _process(_delta:float) -> void:
-	var new_polygon_hash:int = hash(polygon)
-	if not _previous_polygon_hash == new_polygon_hash:
-		_previous_polygon_hash = new_polygon_hash
-		polygon_changed.emit()
-
-func _on_polygon_changed() -> void:
-	_total_volume = Utils.get_polygon_area(polygon)
-	_update_global_polygon()
-	_update_polygon_rect()
+func _process(_delta: float) -> void:
+	if _polygon_data and not _polygon_data.get_hash() == hash(polygon):
+		_polygon_data = PolygonData.new(polygon, self)
 
 func get_total_volume() -> float:
 	return _total_volume
@@ -133,26 +133,16 @@ func get_filled_volume() -> float:
 func get_fillable_volume(requesting_volume:float) -> float:
 	return maxf(0, minf(get_free_volume(), requesting_volume))
 
-func get_volume_to_fill_to(global_y:float) -> float:
-	var local_y := clampf(to_local(Vector2.ONE * global_y).y, _rect.end.y, _rect.position.y)
-	var required_percentage := (_rect.end.y - local_y) / _rect.size.y
-	var filling_rect := Rect2(Vector2(_rect.position.x, local_y), Vector2(_rect.size.x, _rect.size.y * required_percentage))
-	var filling_polygon:PackedVector2Array = Geometry2D.intersect_polygons(Utils.get_rect_polygon(filling_rect),
-		polygon).front()
-	return Utils.get_polygon_area(filling_polygon)
-
 func add_volume(volume:float) -> float:
-	var added_volume:float = min(volume, _total_volume - _filled_volume)
+	var added_volume:float = clampf(volume, 0, get_free_volume())
 	if not added_volume == volume:
 		push_warning("Some volume requesting to be added was lost!")
 	_filled_volume += added_volume
-	filled_volume_changed.emit(added_volume)
 	return added_volume
 
 func drain_volume(volume:float) -> float:
-	var removing_volume:float = max(0, _filled_volume - volume)
+	var removing_volume:float = clampf(volume, 0, _filled_volume)
 	_filled_volume -= removing_volume
-	filled_volume_changed.emit(-removing_volume)
 	return removing_volume
 
 func change_volume(delta_volume:float) -> float:
@@ -160,9 +150,3 @@ func change_volume(delta_volume:float) -> float:
 		return add_volume(delta_volume)
 	else:
 		return drain_volume(absf(delta_volume))
-
-func _update_global_polygon() -> PackedVector2Array:
-	global_polygon = polygon.duplicate()
-	for i in range(global_polygon.size()):
-		global_polygon[i] = to_global(global_polygon[i])
-	return global_polygon

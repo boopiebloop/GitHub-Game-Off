@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://1apxfdm8vwgp"]
+
+[ext_resource type="Shader" uid="uid://cfxjfuos3cjhi" path="res://source/shaders/sand_simulation_shader.gdshader" id="1_ek36t"]
+[ext_resource type="Script" uid="uid://ccsanggfngq63" path="res://source/sand_simulation/sand_container.gd" id="2_14jbl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_das6p"]
+resource_local_to_scene = true
+shader = ExtResource("1_ek36t")
+shader_parameter/sand_color = Color(0, 0, 0, 1)
+
+[node name="SandContainer" type="Polygon2D" unique_id=427478149]
+material = SubResource("ShaderMaterial_das6p")
+color = Color(1, 1, 1, 0.1)
+script = ExtResource("2_14jbl")
+metadata/_custom_type_script = "uid://ccsanggfngq63"

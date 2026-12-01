@@ -3,5 +3,9 @@
 # ---------------------------------------------------------------------------------------------- #
 
 
-class_name Player
-extends CharacterBody2D
+class_name SandContainerLink
+extends RefCounted
+
+
+func _init(container:SandContainer) -> void:
+	pass

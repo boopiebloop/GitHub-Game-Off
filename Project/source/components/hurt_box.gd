@@ -24,10 +24,6 @@ extends Area2D
 ## Emitted whenever a [HitBox] is detected.
 signal hit(hit_box:HitBox)
 
-## Emitted whenever a kill is registered (from [method register_kill]), useful for e.g. player
-## score.
-signal killed
-
 
 
 # --- Parameters --- #

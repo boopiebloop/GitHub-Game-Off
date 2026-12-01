@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bt1qpvj02iman"]
+
+[ext_resource type="Script" uid="uid://byjewfk1rhibg" path="res://source/ruins/ruins.gd" id="1_45n2a"]
+[ext_resource type="PackedScene" uid="uid://5vvyg3pa0w8l" path="res://scenes/game_loop/cutscene_player.tscn" id="2_e521x"]
+[ext_resource type="PackedScene" uid="uid://h6pvrlaaa6ln" path="res://scenes/ruins/test/sand_simulation_test_ruins_area.tscn" id="2_xw0oh"]
+[ext_resource type="Script" uid="uid://cbhkk7tlb3jor" path="res://source/objects/teleporter/teleporter_linker.gd" id="3_e521x"]
+[ext_resource type="PackedScene" uid="uid://bevrwb1mas3lg" path="res://scenes/components/player.tscn" id="4_qfqeu"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_1rea8"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_wm2s3"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_33l8c"]
+
+[sub_resource type="Resource" id="Resource_xw0oh"]
+resource_local_to_scene = true
+script = ExtResource("3_e521x")
+_teleporter_path_links = Dictionary[NodePath, NodePath]({
+NodePath("/root/@EditorNode@19513/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@CanvasItemEditor@10138/@VSplitContainer@9897/@HSplitContainer@9899/@HSplitContainer@9901/@Control@9902/@SubViewportContainer@9903/@SubViewport@9904/Ruins/SandSimulationRuinsArea/LockableDoor"): NodePath("")
+})
+
+[sub_resource type="Resource" id="Resource_85g3d"]
+script = ExtResource("7_33l8c")
+
+[node name="Ruins" type="Node2D" unique_id=1391270655 node_paths=PackedStringArray("_player")]
+script = ExtResource("1_45n2a")
+_player = NodePath("Player")
+metadata/_custom_type_script = "uid://byjewfk1rhibg"
+
+[node name="CutscenePlayer" parent="." unique_id=589785308 instance=ExtResource("2_e521x")]
+
+[node name="SandSimulationRuinsArea" parent="." unique_id=920780954 instance=ExtResource("2_xw0oh")]
+_teleporter_linker = SubResource("Resource_xw0oh")
+
+[node name="Player" parent="." unique_id=77363943 instance=ExtResource("4_qfqeu")]
+position = Vector2(300, -95)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=725818770]
+physics_interpolation_mode = 1
+top_level = true
+position = Vector2(300, -127)
+zoom = Vector2(6.725, 6.725)
+
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=1805945834]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("5_1rea8")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1618918030 node_paths=PackedStringArray("follow_target")]
+top_level = true
+position = Vector2(300, -127)
+script = ExtResource("6_wm2s3")
+follow_mode = 2
+follow_target = NodePath("../Player")
+zoom = Vector2(6.725, 6.725)
+tween_resource = SubResource("Resource_85g3d")
+follow_offset = Vector2(0, -32)
+follow_damping = true
+metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
+
+[connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]
+[connection signal="player_died" from="." to="." method="_on_player_died"]
